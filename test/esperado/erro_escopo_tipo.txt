@@ -1,0 +1,3 @@
+linha 8: 'y' não declarado
+linha 6: inicializador de 'x': esperado int, veio bool
+linha 7: inicializador de 'b': esperado bool, veio int

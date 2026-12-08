@@ -23,8 +23,8 @@ import java.util.List;
  */
 public class TypeTestRunner {
 
-  private static final Path PROGRAMAS = Path.of("test", "programas");
-  private static final Path ESPERADO = Path.of("test", "esperado");
+  private static final Path PROGRAMAS = Path.of("test", "regressao", "cp5", "programas");
+  private static final Path ESPERADO = Path.of("test", "regressao", "cp5", "esperado");
 
   private static final List<String> CASOS = List.of(
       "valido_tipos", "erro_expressao", "cond_int", "return_incompativel",

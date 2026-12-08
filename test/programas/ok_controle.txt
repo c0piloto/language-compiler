@@ -1,0 +1,51 @@
+int g = 2;
+int h = g * 5;
+
+int f(int x) {
+    int y = x + g;
+    {
+        int y = 100;
+        x = x + y;
+    }
+    return x + y;
+}
+
+bool t() {
+    putchar('T');
+    return True;
+}
+
+bool fl() {
+    putchar('F');
+    return False;
+}
+
+void main() {
+    putint(h);
+    puteol();
+    putint(f(1));
+    puteol();
+    bool a = fl() && t();
+    bool b = t() || fl();
+    bool c = fl() || t();
+    puteol();
+    putint(f(2) * 2 - f(1));
+    puteol();
+    int i = 0;
+    int s = 0;
+    while (i < 5) {
+        int k = i * i;
+        if (k == 4) {
+            s = s + 100;
+        } else if (k > 4) {
+            s = s + k;
+        } else {
+            s = s + 1;
+        }
+        i = i + 1;
+    }
+    putint(s);
+    puteol();
+    putchar('\n');
+    if (1 != 2) { putint(9); }
+}

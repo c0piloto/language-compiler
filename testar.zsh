@@ -41,8 +41,8 @@ secao "== Compilação"
 cmd "javac -d out \$(find src -name '*.java')"
 rm -rf out && mkdir -p out/tam
 javac -d out $(find src -name '*.java') || exit 2
-cmd "javac -cp out -d out test/*.java test/language/symbols/SymbolTableTest.java"
-javac -cp out -d out test/*.java test/language/symbols/SymbolTableTest.java || exit 2
+cmd "javac -cp out -d out test/OperatorTableTest.java test/language/symbols/SymbolTableTest.java"
+javac -cp out -d out test/OperatorTableTest.java test/language/symbols/SymbolTableTest.java || exit 2
 
 # ------------------------------------------------------------------ unitários
 if (( ! $#nomes )); then

@@ -1,0 +1,4 @@
+linha 2: tipo 'double' não suportado pelo alvo TAM (variável 'd')
+linha 2: tipo 'double' não suportado pelo alvo TAM (literal)
+linha 3: tipo 'string' não suportado pelo alvo TAM (variável 's')
+linha 3: tipo 'string' não suportado pelo alvo TAM (literal)
