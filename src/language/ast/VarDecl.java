@@ -1,12 +1,13 @@
 package language.ast;
 
+import language.symbols.Symbol;
 import language.visitor.Visitor;
 
 public final class VarDecl extends Stmt {
   private TypeKind type;
   private String name;
   private Expr init;
-  // Mais tarde: private Symbol symbol;
+  private Symbol symbol = null;
 
   public VarDecl(TypeKind type, String name, Expr init, int line, int col) {
     super(line, col);
@@ -32,6 +33,14 @@ public final class VarDecl extends Stmt {
     return this.init != null;
   }
   
+  public Symbol getSymbol() {
+    return this.symbol;
+  }
+
+  public void setSymbol(Symbol symbol) {
+    this.symbol = symbol;
+  }
+
   @Override
   public <T> T accept(Visitor<T> visitor) {
     return visitor.visitVarDecl(this);

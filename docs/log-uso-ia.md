@@ -17,3 +17,9 @@
 **Escopo do auxílio:**
     1. Revisão gramatical do README.md
     2. Criação rápida dos arquivos de testes do checkpoint 5, apenas os arquivos .txt, os testes unitários ("Runners") foram criados pelo grupo.
+
+# Log de Uso de IA - Checkpoint 6 (entrega final)
+**Ferramenta utilizada:** Assistente de IA baseada em LLM (Claude).
+**Escopo do auxílio:**
+    1. Revisão da organização do zip de entrega contra o enunciado (programas-teste exigidos, arquivos sobrando, documentação).
+    2. Revisão do README.md (título e instruções de execução).

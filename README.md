@@ -1,4 +1,8 @@
-# CP5 — Verificador de tipos
+# language-compiler
+
+Compilador completo: léxico, sintático, escopo, tipos e geração de código para a TAM.
+
+## CP5 — Verificador de tipos
 
 ## Como os tipos estão representados
 

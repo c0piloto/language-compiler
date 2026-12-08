@@ -25,3 +25,7 @@ replay_pid*
 
 out/
 *.class
+*.tam
+*.orig
+*.tam
+*.orig

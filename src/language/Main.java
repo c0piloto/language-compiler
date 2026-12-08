@@ -5,11 +5,13 @@ import language.lexer.LexicalError;
 import language.parser.ParseResult;
 import language.parser.Parser;
 import language.visitor.AstPrinter;
+import language.visitor.CodeGenerator;
 import language.visitor.IdentificationPass;
 import language.visitor.SourcePrinter;
 import language.visitor.TypeChecker;
 
 import java.io.IOException;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -24,12 +26,24 @@ public class Main {
     boolean showAst = false;
     boolean showSource = false;
     boolean showUses = false;
+    boolean showAsm = false;
+    String outPath = null;
 
-    for (String arg : args) {
+    for (int i = 0; i < args.length; i++) {
+      String arg = args[i];
       switch (arg) {
         case "--ast" -> showAst = true;
         case "--fonte" -> showSource = true;
         case "--usos" -> showUses = true;
+        case "--asm" -> showAsm = true;
+        case "-o" -> {
+          if (i + 1 >= args.length) {
+            System.err.println("Faltou o nome do arquivo depois de -o");
+            usage();
+            System.exit(2);
+          }
+          outPath = args[++i];
+        }
         default -> {
           if (arg.startsWith("--")) {
             System.err.println("Opção desconhecida: " + arg);
@@ -176,6 +190,37 @@ public class Main {
     rule('-');
 
     if (total == 0) {
+      // ------------------------------------------------------------ Fase 5
+      phase(5, "Geração de código (TAM)");
+      CodeGenerator generator = new CodeGenerator();
+      result.tree().accept(generator);
+      List<String> genErrors = generator.getErrors();
+
+      if (!genErrors.isEmpty()) {
+        fail(genErrors.size() + " erro(s) de geração");
+        for (String e : genErrors) {
+          System.out.println("         " + e);
+        }
+        System.out.println();
+        rule('-');
+        System.out.println(red("COMPILAÇÃO FALHOU") + ": o programa usa recursos que o alvo TAM não suporta. Nenhum código foi escrito.");
+        rule('=');
+        System.exit(1);
+      }
+
+      Path out = outPath != null ? Path.of(outPath) : defaultOutput(path);
+      try (OutputStream os = Files.newOutputStream(out)) {
+        generator.write(os);
+      }
+      ok(generator.size() + " instrução(ões) TAM escritas em " + out);
+      if (showAsm) {
+        System.out.println();
+        System.out.println("  [CÓDIGO TAM]");
+        System.out.print(indent(generator.listing(), "    "));
+      }
+
+      System.out.println();
+      rule('-');
       System.out.println(green("COMPILAÇÃO CONCLUÍDA SEM ERROS"));
       rule('=');
     } else {
@@ -187,11 +232,22 @@ public class Main {
 
   // ------------------------------------------------------------------ saída
 
+  // programa.txt -> programa.tam (na mesma pasta)
+  private static Path defaultOutput(Path source) {
+    String name = source.getFileName().toString();
+    int dot = name.lastIndexOf('.');
+    String base = dot > 0 ? name.substring(0, dot) : name;
+    Path dir = source.toAbsolutePath().getParent();
+    return dir.resolve(base + ".tam");
+  }
+
   private static void usage() {
-    System.err.println("Uso: java -cp out language.Main <arquivo> [--ast] [--fonte] [--usos]");
+    System.err.println("Uso: java -cp out language.Main <arquivo> [--ast] [--fonte] [--usos] [--asm] [-o saida.tam]");
     System.err.println("  --ast    mostra a árvore sintática");
     System.err.println("  --fonte  mostra o código reimpresso a partir da árvore");
     System.err.println("  --usos   mostra cada uso de nome e a declaração a que ele resolve");
+    System.err.println("  --asm    mostra a listagem do código TAM gerado");
+    System.err.println("  -o       arquivo de saída (padrão: <programa>.tam ao lado do fonte)");
   }
 
   private static void phase(int n, String title) {

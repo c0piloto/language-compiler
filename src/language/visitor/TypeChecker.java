@@ -75,7 +75,7 @@ public class TypeChecker implements Visitor<Type> {
     if(node.hasInit()) {
       Type type = typeOf(node.getInit());
       if(!type.isAssignableTo(target)){
-        error(node.getLine(), "inicializador de '" + node.getName() + "': esperado " + target + " veio " + type);
+        error(node.getLine(), "inicializador de '" + node.getName() + "': esperado " + target + ", veio " + type);
       }
     } else if(this.currentFunc != null) {
       this.unassigned.add(node);

@@ -1,0 +1,25 @@
+int total = 10;
+bool ativo = True;
+char letra = 'A';
+
+void main() {
+    int a = 3;
+    int b = 4;
+    int soma = a + b * 2;
+    putint(soma);
+    puteol();
+    putint(total - soma);
+    puteol();
+    putchar(letra);
+    puteol();
+    bool maior = soma > total && ativo;
+    if (maior) {
+        putint(1);
+    } else {
+        putint(0);
+    }
+    puteol();
+    a = -a;
+    putint(a);
+    puteol();
+}

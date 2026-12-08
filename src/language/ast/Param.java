@@ -1,11 +1,12 @@
 package language.ast;
 
+import language.symbols.Symbol;
 import language.visitor.Visitor;
 
 public final class Param extends Node {
   private final TypeKind type;
   private final String name;
-  // Mais tarde: private Symbol symbol;
+  private Symbol symbol = null;
 
   public Param(TypeKind type, String name, int line, int col) {
     super(line, col);
@@ -19,6 +20,14 @@ public final class Param extends Node {
 
   public String getName() {
     return this.name;
+  }
+
+  public Symbol getSymbol() {
+    return this.symbol;
+  }
+
+  public void setSymbol(Symbol symbol) {
+    this.symbol = symbol;
   }
 
   @Override

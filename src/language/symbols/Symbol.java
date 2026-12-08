@@ -13,6 +13,7 @@ public class Symbol {
   private Type type = null;
   private List<Type> paramTypes = List.of();
   private int displace = -1;
+  private boolean builtin = false;
 
   public Symbol(String name, Category category, Node declaration, int level) {
     this.name = name;
@@ -56,6 +57,20 @@ public class Symbol {
   
   public int getDisplace() {
 	return displace;
+  }
+
+  // Filled by the code generator (offset in the frame, or in the global area)
+  public void setDisplace(int displace) {
+    this.displace = displace;
+  }
+
+  // Predeclared procedure (putint, putchar, puteol), implemented by a TAM primitive
+  public boolean isBuiltin() {
+    return builtin;
+  }
+
+  public void setBuiltin(boolean builtin) {
+    this.builtin = builtin;
   }
 
   // Simple line return

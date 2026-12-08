@@ -1,0 +1,30 @@
+int fat(int n) {
+    if (n <= 1) {
+        return 1;
+    }
+    return n * fat(n - 1);
+}
+
+int soma(int a, int b) {
+    return a + b;
+}
+
+void linha(char c, int vezes) {
+    int i = 0;
+    while (i < vezes) {
+        putchar(c);
+        i = i + 1;
+    }
+    puteol();
+}
+
+void main() {
+    putint(soma(2, 3));
+    puteol();
+    putint(fat(5));
+    puteol();
+    linha('*', 5);
+    int x = soma(fat(3), 1);
+    putint(x);
+    puteol();
+}

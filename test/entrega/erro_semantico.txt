@@ -1,0 +1,9 @@
+int dobro(int a) {
+    return a * 2;
+}
+
+void main() {
+    int x = True;
+    bool b = dobro(2);
+    putint(y);
+}

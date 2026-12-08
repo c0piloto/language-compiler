@@ -48,8 +48,27 @@ public class IdentificationPass implements Visitor<Void> {
 
   // ---------- structure ----------
 
+  // Predeclared procedures: putint(int), putchar(char), puteol(). They live in the global scope.
+  private void builtin(String name, TypeKind... paramKinds) {
+    List<Param> params = new ArrayList<>();
+    List<Type> types = new ArrayList<>();
+    for(TypeKind kind : paramKinds) {
+      params.add(new Param(kind, "p", 0, 0));
+      types.add(Type.of(kind));
+    }
+    FuncDecl fake = new FuncDecl(TypeKind.VOID, name, params, new Block(new ArrayList<>(), 0, 0), 0, 0);
+    Symbol symbol = make(name, Category.PROCEDURE, Type.VOID, fake);
+    symbol.setParamTypes(types);
+    symbol.setBuiltin(true);
+    fake.setSymbol(symbol);
+    this.table.declare(symbol);
+  }
+
   @Override
   public Void visitProgram(Program node) {
+    builtin("putint", TypeKind.INT);
+    builtin("putchar", TypeKind.CHAR);
+    builtin("puteol");
     for(Node decl: node.getDeclarations()) {
     decl.accept(this);
     }
@@ -61,7 +80,9 @@ public class IdentificationPass implements Visitor<Void> {
     if (node.hasInit()) {
       node.getInit().accept(this);
     }
-    declare(make(node.getName(), Category.VARIABLE, Type.of(node.getType()), node));
+    Symbol symbol = make(node.getName(), Category.VARIABLE, Type.of(node.getType()), node);
+    declare(symbol);
+    node.setSymbol(symbol);
     return null;
   }
   
@@ -75,6 +96,7 @@ public class IdentificationPass implements Visitor<Void> {
     }
     func.setParamTypes(params);
     declare(func);
+    node.setSymbol(func);
 
     this.table.openScope();
     for(Param param : node.getParams()) {
@@ -90,7 +112,9 @@ public class IdentificationPass implements Visitor<Void> {
 
   @Override
   public Void visitParam(Param node) {
-    declare(make(node.getName(), Category.PARAMETER, Type.of(node.getType()), node));
+    Symbol symbol = make(node.getName(), Category.PARAMETER, Type.of(node.getType()), node);
+    declare(symbol);
+    node.setSymbol(symbol);
     return null;
   }
 

@@ -2,6 +2,7 @@ package language.ast;
 
 import java.util.List;
 
+import language.symbols.Symbol;
 import language.visitor.Visitor;
 
 public final class FuncDecl extends Node {
@@ -9,6 +10,7 @@ public final class FuncDecl extends Node {
   private final String name;
   private final List<Param> params;
   private final Block body;
+  private Symbol symbol = null;
 
   public FuncDecl(TypeKind returnType, String name, List<Param> params, Block body,
       int line, int col) {
@@ -33,6 +35,14 @@ public final class FuncDecl extends Node {
 
   public Block getBody() {
     return this.body;
+  }
+
+  public Symbol getSymbol() {
+    return this.symbol;
+  }
+
+  public void setSymbol(Symbol symbol) {
+    this.symbol = symbol;
   }
 
   @Override
