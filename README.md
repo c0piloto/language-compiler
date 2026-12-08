@@ -68,3 +68,4 @@ Variável local declarada sem valor e lida antes de qualquer atribuição gera `
 
 Compilar: `javac -d out $(find src -name '*.java')`
 Verificar um programa: `java -cp out language.Main <arquivo.txt> --usos`
+Opções de uso: `--asm (Mostra o assembly de TAM)` e `--ast (Mostra a Abstract Syntax Tree, ou seja, a arvore sintática dos tokens processados)` as duas opções podem ser usadas em conjunto

@@ -70,10 +70,10 @@ for f in test/programas/*.txt; do
     awk '{ printf "  %3d  %s\n", NR, $0 }' $f
     echo
     echo "${C}[compilador]${N}"
-    cmd "java -cp out language.Main $f --asm -o out/tam/$nome.tam"
+    cmd "java -cp out language.Main $f --ast --asm -o out/tam/$nome.tam"
   fi
 
-  java -cp out language.Main $f --asm -o out/tam/$nome.tam > $tmp/$nome.log 2>&1; rc=$?
+  java -cp out language.Main $f --ast --asm -o out/tam/$nome.tam > $tmp/$nome.log 2>&1; rc=$?
   (( quieto )) || sed 's/^/  /' $tmp/$nome.log
 
   esperado=$(<test/esperado/$nome.txt)

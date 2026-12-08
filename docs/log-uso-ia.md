@@ -21,5 +21,5 @@
 # Log de Uso de IA - Checkpoint 6 (entrega final)
 **Ferramenta utilizada:** Assistente de IA baseada em LLM (Claude).
 **Escopo do auxílio:**
-    1. Revisão da organização do zip de entrega contra o enunciado (programas-teste exigidos, arquivos sobrando, documentação).
+    1. Revisão de reestruturação do projeto e revisão de scripts .zsh de testes.
     2. Revisão do README.md (título e instruções de execução).
